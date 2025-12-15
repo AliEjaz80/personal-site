@@ -1,0 +1,737 @@
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="وب‌سایت شخصی علی اعجاز - دانشجوی مهندسی کامپیوتر، توسعه‌دهنده وب و علاقه‌مند به برنامه‌نویسی و شبکه">
+  <meta name="keywords" content="علی اعجاز, برنامه نویس, توسعه دهنده وب, پایتون, شبکه, مهندسی کامپیوتر">
+  <meta name="author" content="علی اعجاز">
+  <title>علی اعجاز | توسعه‌دهنده و کارشناس فنی</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.0.0/dist/font-face.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: 'Vazir', Tahoma, sans-serif;
+      color:#333;
+      line-height:1.9;
+      background:#f9f9f9;
+      transition: all 0.5s;
+      overflow-x:hidden;
+      padding-top:100px;
+    }
+    body.dark{
+      background:#0f0f0f;
+      color:#e0e0e0;
+    }
+    /* ==================== Top Strip to Cover Gap ==================== */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 15px;
+      background: #f9f9f9;
+      z-index: 9998;
+      transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.nav-scrolled::before {
+      height: 10px;
+    }
+    body.dark::before {
+      background: linear-gradient(to bottom, #000, #0f0f0f);
+      box-shadow: 0 2px 10px rgba(0, 212, 255, 0.2);
+    }
+    /* ==================== NAVBAR ==================== */
+    nav{
+      position:fixed !important;
+      top:15px !important;
+      left:50%;
+      transform:translateX(-50%);
+      width:90%;
+      max-width:1200px;
+      padding:1.4rem 4rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background:rgba(255,255,255,.82);
+      backdrop-filter:blur(24px);
+      -webkit-backdrop-filter:blur(24px);
+      border:2px solid rgba(0,180,255,.35);
+      border-radius:50px;
+      z-index:9999 !important;
+      box-shadow:0 15px 50px rgba(0,0,0,.15);
+      transition:all .6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    nav.scrolled{
+      padding:1rem 4rem;
+      background:rgba(255,255,255,.95);
+      backdrop-filter:blur(30px);
+      box-shadow:0 20px 60px rgba(0,0,0,.25);
+      border-color:rgba(0,180,255,.6);
+      top:10px !important;
+    }
+    body.dark nav{
+      background:rgba(15,15,15,.88);
+      border:2px solid rgba(0,212,255,.35);
+    }
+    body.dark nav.scrolled{
+      background:rgba(20,20,20,.98);
+      border-color:rgba(0,212,255,.6);
+      box-shadow:0 20px 60px rgba(0,0,0,.6);
+    }
+    .nav-logo{
+      font-size:1.6rem;
+      font-weight:900;
+      background:linear-gradient(90deg,#00b4ff,#0099cc);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      letter-spacing:1px;
+    }
+    nav.scrolled .nav-logo{font-size:1.4rem}
+    .nav-links{
+      display:flex;
+      gap:3rem;
+      align-items:center;
+    }
+    .nav-links a{
+      text-decoration:none;
+      color:#333;
+      font-weight:600;
+      font-size:1.05rem;
+      position:relative;
+      padding:0.6rem 0;
+      transition:all .4s;
+    }
+    body.dark .nav-links a{color:#e0e0e0}
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      bottom:0;right:0;
+      width:0;height:3px;
+      background:linear-gradient(90deg,#00b4ff,#0099cc);
+      border-radius:4px;
+      transition:width .5s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after{
+      width:100%;
+      box-shadow:0 4px 20px rgba(0,180,255,.5);
+    }
+    .nav-links a:hover{
+      transform:translateY(-3px);
+      color:#00b4ff;
+    }
+    .menu-toggle{
+      display:none;
+      font-size:1.8rem;
+      background:none;
+      border:none;
+      color:#333;
+      cursor:pointer;
+    }
+    body.dark .menu-toggle{color:#e0e0e0}
+    @media (max-width:992px){
+      nav{padding:1.2rem 2.5rem;width:95%;border-radius:40px;}
+      nav.scrolled{padding:1rem 2.5rem}
+      .nav-links{
+        position:fixed;
+        top:0;right:-100%;
+        width:300px;height:100vh;
+        background:rgba(255,255,255,.95);
+        backdrop-filter:blur(20px);
+        flex-direction:column;
+        justify-content:center;
+        gap:3rem;
+        transition:.5s ease;
+        box-shadow:-10px 0 40px rgba(0,0,0,.2);
+        border:none;
+        border-radius:0;
+      }
+      body.dark .nav-links{background:rgba(20,20,20,.95)}
+      .nav-links.active{right:0}
+      .menu-toggle{display:block}
+      .nav-links a{font-size:1.4rem}
+    }
+    section{
+      min-height:100vh;
+      padding:150px 3rem 120px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      opacity:0;
+      transform:translateY(60px);
+      transition:all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    section.show{opacity:1;transform:translateY(0)}
+    #home{
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                  url('https://images.unsplash.com/photo-1517180102446-f3ece451e9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+      color:#fff;
+      text-align:center;
+    }
+    #home img{
+      width:240px;height:240px;
+      border-radius:50%;
+      border:8px solid rgba(255,255,255,.25);
+      margin-top:3rem;
+      object-fit:cover;
+      box-shadow:0 20px 60px rgba(0,0,0,.6);
+    }
+    h1{font-size:4rem;margin-bottom:1.5rem;text-shadow:0 10px 30px rgba(0,0,0,.5)}
+    h2{font-size:2.8rem;margin-bottom:2.5rem;position:relative}
+    h2::after{
+      content:"";
+      position:absolute;
+      bottom:-10px;right:50%;
+      transform:translateX(50%);
+      width:80px;height:5px;
+      background:linear-gradient(90deg,#00b4ff,#0099cc);
+      border-radius:5px;
+      box-shadow:0 5px 20px rgba(0,180,255,.4);
+    }
+    /* ==================== بخش درباره من - طراحی جدید ==================== */
+    #about{
+      background:linear-gradient(135deg,#f0f7ff,#e0f2ff);
+    }
+    body.dark #about{
+      background:linear-gradient(135deg,#111a2a,#0d1520);
+    }
+    .about-content{
+      max-width:900px;
+      text-align:center;
+    }
+    .about-content p{
+      font-size:1.2rem;
+      margin-bottom:2rem;
+      opacity:0.9;
+    }
+    .highlight-skills{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:1.5rem;
+      margin:3rem 0;
+    }
+    .skill-badge{
+      background:#00b4ff;
+      color:#fff;
+      padding:.8rem 1.8rem;
+      border-radius:50px;
+      font-weight:bold;
+      box-shadow:0 8px 25px rgba(0,180,255,.3);
+      transition:.4s;
+    }
+    .skill-badge:hover{
+      transform:translateY(-8px);
+      box-shadow:0 15px 40px rgba(0,180,255,.5);
+    }
+    body.dark .skill-badge{
+      background:#0099cc;
+    }
+    /* ==================== بخش رزومه - طراحی جدید با اولویت CCNA ==================== */
+    #resume{
+      background:#ffffff;
+    }
+    body.dark #resume{
+      background:#121212;
+    }
+    .resume-content{
+      max-width:1000px;
+      width:100%;
+    }
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:2rem;
+      margin-top:3rem;
+    }
+    .skill-category{
+      background:rgba(255,255,255,.7);
+      padding:2rem;
+      border-radius:20px;
+      box-shadow:0 10px 35px rgba(0,0,0,.1);
+      transition:.4s;
+    }
+    body.dark .skill-category{
+      background:rgba(30,30,30,.7);
+    }
+    .skill-category:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 50px rgba(0,180,255,.2);
+    }
+    .skill-category h3{
+      font-size:1.6rem;
+      margin-bottom:1.5rem;
+      color:#00b4ff;
+    }
+    .skill-list{
+      list-style:none;
+      font-size:1.1rem;
+    }
+    .skill-list li{
+      padding:0.8rem 0;
+      border-bottom:1px dashed rgba(0,180,255,.2);
+    }
+    .skill-list li:last-child{border:none}
+    .priority-skill{
+      font-weight:bold;
+      color:#00b4ff;
+      font-size:1.15rem;
+      position:relative;
+      padding-right:1.5rem;
+    }
+    .priority-skill::before{
+      content: "★";
+      position:absolute;
+      right:0;
+      color:#00b4ff;
+    }
+    /* ==================== دکمه‌های تلگرام و گیت‌هاب در آخر صفحه ==================== */
+    .social-buttons{
+      margin-top:5rem;
+      display:flex;
+      gap:2rem;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .social-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:1rem;
+      background:linear-gradient(135deg,#00b4ff,#0099cc);
+      color:#fff;
+      padding:1.2rem 2.5rem;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:bold;
+      font-size:1.2rem;
+      box-shadow:0 10px 30px rgba(0,180,255,.4);
+      transition:all .4s;
+    }
+    .social-btn:hover{
+      transform:translateY(-8px);
+      box-shadow:0 20px 50px rgba(0,180,255,.6);
+    }
+    .social-btn i{
+      font-size:2rem;
+    }
+    /* ==================== بقیه بخش‌ها ==================== */
+    #contact{
+      background:linear-gradient(135deg,#f8f9fa 0%,#e9ecef 100%);
+    }
+    body.dark #contact{
+      background:linear-gradient(135deg,#1a1a1a 0%,#111111 100%);
+    }
+    .contact-container{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      max-width:900px;
+      width:100%;
+    }
+    .contact-info{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:2rem;
+      margin-bottom:4rem;
+      width:100%;
+    }
+    .info-item{
+      background:rgba(255,255,255,.6);
+      padding:2rem;
+      border-radius:20px;
+      text-align:center;
+      backdrop-filter:blur(10px);
+      box-shadow:0 10px 30px rgba(0,0,0,.1);
+      transition:.4s;
+    }
+    body.dark .info-item{background:rgba(30,30,30,.7);}
+    .info-item:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(0,180,255,.2);}
+    .info-item i{font-size:2.5rem;color:#00b4ff;margin-bottom:1rem;display:block;}
+    .info-item h3{font-size:1.4rem;margin-bottom:1rem;}
+    /* ==================== فرم تماس - طراحی بهینه با لیبل‌های شناور و اندازه‌های بهبودیافته ==================== */
+    .contact-form {
+      max-width: 600px;
+      width: 100%;
+      margin: 0 auto 4rem;
+    }
+    .form-group {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1.2rem 1.5rem;
+      border: 2px solid rgba(0, 180, 255, 0.3);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+      transition: all 0.4s;
+      outline: none;
+      resize: vertical;
+    }
+    body.dark .form-group input,
+    body.dark .form-group textarea {
+      background: rgba(30, 30, 30, 0.8);
+      border-color: rgba(0, 212, 255, 0.3);
+      color: #e0e0e0;
+    }
+    .form-group textarea {
+      min-height: 150px;
+    }
+    .form-group label {
+      position: absolute;
+      top: 50%;
+      right: 1.5rem;
+      transform: translateY(-50%);
+      color: #777;
+      font-size: 1.1rem;
+      pointer-events: none;
+      transition: all 0.3s;
+    }
+    body.dark .form-group label {
+      color: #aaa;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #00b4ff;
+      box-shadow: 0 5px 20px rgba(0, 180, 255, 0.2);
+    }
+    .form-group input:focus + label,
+    .form-group textarea:focus + label,
+    .form-group input:not(:placeholder-shown) + label,
+    .form-group textarea:not(:placeholder-shown) + label {
+      top: -0.8rem;
+      right: 1.5rem;
+      font-size: 0.9rem;
+      color: #00b4ff;
+      background: #f9f9f9;
+      padding: 0 0.5rem;
+      border-radius: 5px;
+    }
+    body.dark .form-group input:focus + label,
+    body.dark .form-group textarea:focus + label,
+    body.dark .form-group input:not(:placeholder-shown) + label,
+    body.dark .form-group textarea:not(:placeholder-shown) + label {
+      background: #0f0f0f;
+    }
+    /* چک‌باکس تایید */
+    .form-group.checkbox-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+    .form-group.checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #333;
+      font-size: 1.1rem;
+    }
+    body.dark .form-group.checkbox-group label {
+      color: #e0e0e0;
+    }
+    .form-group.checkbox-group input {
+      width: auto;
+      height: 20px;
+      width: 20px;
+      accent-color: #00b4ff;
+    }
+    /* دکمه‌ها */
+    .form-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .contact-form button {
+      background: linear-gradient(135deg, #00b4ff, #0099cc);
+      color: #fff;
+      border: none;
+      padding: 1.2rem 3rem;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 180, 255, 0.4);
+      transition: all 0.4s;
+      flex: 1;
+      max-width: 200px;
+    }
+    .contact-form button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 180, 255, 0.6);
+    }
+    .contact-form button[type="reset"] {
+      background: linear-gradient(135deg, #ccc, #aaa);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .contact-form button[type="reset"]:hover {
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+    .form-message {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 1.1rem;
+      display: none;
+    }
+    .form-message.success {
+      color: #00b4ff;
+    }
+    @media (max-width: 768px) {
+      .form-buttons {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .contact-form button {
+        max-width: none;
+        width: 100%;
+      }
+    }
+    #floatingButtons{position:fixed;bottom:40px;left:40px;right:40px;display:flex;justify-content:space-between;pointer-events:none;z-index:999;}
+    #topBtn,#darkToggle{
+      width:60px;height:60px;border:none;border-radius:50%;
+      background:linear-gradient(135deg,#00b4ff,#0099cc);color:#fff;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+      box-shadow:0 15px 40px rgba(0,180,255,0.5);transition:all 0.4s;pointer-events:auto;
+      opacity:0;transform:translateY(100px);
+    }
+    #topBtn.visible,#darkToggle.visible{opacity:1;transform:translateY(0);}
+    #topBtn:hover,#darkToggle:hover{transform:translateY(-10px) scale(1.1);box-shadow:0 25px 60px rgba(0,180,255,0.7);}
+    #darkToggle .moon{display:none;}
+    body.dark #darkToggle .sun{display:none;}
+    body.dark #darkToggle .moon{display:block;}
+    #topBtn svg{stroke:white;width:28px;height:28px;}
+    @media (max-width:768px){
+      nav{width:94%;padding:1.2rem 2rem;border-radius:35px;}
+      #floatingButtons{bottom:20px;left:20px;right:20px}
+      #topBtn,#darkToggle{width:52px;height:52px;font-size:1.5rem}
+      .contact-info{grid-template-columns:1fr}
+      .social-buttons{gap:1.5rem;flex-direction:column;align-items:center;}
+      .social-btn{padding:1rem 2rem;font-size:1.1rem;}
+    }
+  </style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nav-logo">علی اعجاز</div>
+ 
+  <button class="menu-toggle" aria-label="منو">☰</button>
+ 
+  <div class="nav-links" id="navLinks">
+    <a href="#home" class="active">خانه</a>
+    <a href="#about">درباره من</a>
+    <a href="#resume">رزومه</a>
+    <a href="#projects">نمونه کارها</a>
+    <a href="#contact">تماس</a>
+  </div>
+</nav>
+<section id="home" aria-labelledby="home-title">
+  <h1 id="home-title">سلام، من علی اعجاز هستم</h1>
+  <p>کارشناس امور فنی • توسعه‌دهنده وب • علاقه‌مند به برنامه‌نویسی و شبکه</p>
+  <img src="./photo_2025-12-15_04-24-56.jpg" alt="عکس پروفایل علی اعجاز">
+</section>
+<!-- بخش درباره من - طراحی جدید -->
+<section id="about" aria-labelledby="about-title">
+  <h2 id="about-title">درباره من</h2>
+  <div class="about-content">
+    <p>من علی اعجاز، دانشجوی مهندسی کامپیوتر با تمرکز ویژه بر حوزه شبکه‌های کامپیوتری هستم.
+       دارای مدرک معتبر <strong>CCNA</strong> از سیسکو و کارشناسی شبکه‌های کامپیوتری.
+       علاقه‌مند به طراحی و پیاده‌سازی شبکه‌های امن، بهینه‌سازی زیرساخت‌ها و امنیت سایبری.
+       همچنین در زمینه توسعه وب (فرانت‌اند و بک‌اند) و برنامه‌نویسی با پایتون فعالیت دارم.
+        همیشه در حال یادگیری فناوری‌های جدید و کار روی پروژه‌های عملی هستم.
+    </p>
+    <div class="highlight-skills">
+      <span class="skill-badge"> CCNA Certified </span>
+      <span class="skill-badge">کارشناس شبکه</span>
+      <span class="skill-badge">Network Security</span>
+      <span class="skill-badge">Python Developer</span>
+      <span class="skill-badge">Web Developer</span>
+    </div>
+  </div>
+</section>
+<!-- بخش رزومه - طراحی جدید با اولویت CCNA -->
+<section id="resume" aria-labelledby="resume-title">
+  <h2 id="resume-title">مهارت‌ها و رزومه</h2>
+  <div class="resume-content">
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3>گواهینامه‌ها و مدارک اصلی</h3>
+        <ul class="skill-list">
+          <li class="priority-skill">CCNA (Cisco Certified Network Associate)</li>
+          <li class="priority-skill">کارشناسی شبکه‌های کامپیوتری</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>مهارت‌های شبکه</h3>
+        <ul class="skill-list">
+          <li>طراحی و پیاده‌سازی شبکه LAN/WAN</li>
+          <li>پیکربندی روتر و سوئیچ سیسکو</li>
+          <li>امنیت شبکه و فایروال</li>
+          <li>Troubleshooting شبکه</li>
+          <li>VLAN, Subnetting, Routing Protocols</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>برنامه‌نویسی و توسعه وب</h3>
+        <ul class="skill-list">
+          <li>Python (Flask, Scripting)</li>
+          <li>HTML5 • CSS3 • JavaScript</li>
+          <li>Git & GitHub</li>
+          <li>Linux Server Administration</li>
+          <li>Responsive Design</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>ابزارها و نرم‌افزارها</h3>
+        <ul class="skill-list">
+          <li>Cisco Packet Tracer</li>
+          <li>Wireshark</li>
+          <li>VMware & VirtualBox</li>
+          <li>VS Code</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title">نمونه کارها</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:3rem;margin-top:4rem;max-width:1200px;width:100%;">
+    <div style="background:#fff;padding:2.5rem;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.12);text-align:center;">
+      <h3>وب‌سایت شخصی</h3>
+      <p>وب‌سایت تک‌صفحه‌ای مدرن و حرفه‌ای با انیمیشن و تم تاریک (همین سایت!)</p>
+      <a href="https://github.com/yourusername/personal-site" target="_blank" style="background:linear-gradient(135deg,#00b4ff,#0099cc);color:#fff;padding:1rem 2.5rem;border-radius:50px;text-decoration:none;margin-top:1.5rem;display:inline-block;box-shadow:0 10px 30px rgba(0,180,255,.4);">مشاهده در GitHub</a>
+    </div>
+    <div style="background:#fff;padding:2.5rem;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.12);text-align:center;">
+      <h3>اسکریپت مدیریت شبکه</h3>
+      <p>ابزار پایتون برای مانیتورینگ و مدیریت دستگاه‌های شبکه</p>
+      <a href="#" style="background:linear-gradient(135deg,#00b4ff,#0099cc);color:#fff;padding:1rem 2.5rem;border-radius:50px;text-decoration:none;margin-top:1.5rem;display:inline-block;box-shadow:0 10px 30px rgba(0,180,255,.4);">به زودی</a>
+    </div>
+    <div style="background:#fff;padding:2.5rem;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.12);text-align:center;">
+      <h3>پروژه دانشگاهی</h3>
+      <p>سیستم مدیریت کتابخانه با پایتون و SQLite</p>
+      <a href="#" style="background:linear-gradient(135deg,#00b4ff,#0099cc);color:#fff;padding:1rem 2.5rem;border-radius:50px;text-decoration:none;margin-top:1.5rem;display:inline-block;box-shadow:0 10px 30px rgba(0,180,255,.4);">به زودی</a>
+    </div>
+  </div>
+</section>
+<section id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">تماس با من</h2>
+  <p style="max-width:800px;margin-bottom:4rem;font-size:1.2rem;text-align:center;">
+    برای همکاری، مشاوره فنی، پروژه‌های فریلنس یا هر سوال دیگری، خوشحال می‌شم باهاتون در ارتباط باشم!
+  </p>
+  <div class="contact-container">
+    <div class="contact-info">
+      <div class="info-item">
+        <i>📧</i>
+        <h3>ایمیل</h3>
+        <p>ali.eajaz@yahoo.com</p>
+      </div>
+      <div class="info-item">
+        <i>📱</i>
+        <h3>تلفن</h3>
+        <p>09145686200</p>
+      </div>
+      <div class="info-item">
+        <i>📍</i>
+        <h3>مکان</h3>
+        <p>ارومیه، ایران</p>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <div class="form-group">
+        <input type="text" name="name" required placeholder=" ">
+        <label>نام و نام خانوادگی</label>
+      </div>
+      <div class="form-group">
+        <input type="email" name="email" required placeholder=" ">
+        <label>ایمیل</label>
+      </div>
+      <div class="form-group">
+        <textarea name="message" rows="6" required placeholder=" "></textarea>
+        <label>پیام شما</label>
+      </div>
+      <div class="form-group checkbox-group">
+        <label for="confirm">
+          <input type="checkbox" id="confirm" name="confirm" required>
+          آیا پیام را ارسال کنم؟
+        </label>
+      </div>
+      <div class="form-buttons">
+        <button type="reset">لغو کنم</button>
+        <button type="submit">تایید کنم</button>
+      </div>
+      <div class="form-message" id="formMessage"></div>
+    </form>
+    <!-- دکمه‌های بزرگ تلگرام و گیت‌هاب در آخر صفحه -->
+    <div class="social-buttons">
+      <a href="https://github.com/AliEjaz80" target="_blank" class="social-btn">
+        <i class="fab fa-github"></i> گیت‌هاب من
+      </a>
+      <a href="https://t.me/ali80_08" target="_blank" class="social-btn">
+        <i class="fab fa-telegram-plane"></i> تلگرام من
+      </a>
+    </div>
+  </div>
+</section>
+<div id="floatingButtons">
+  <button id="topBtn" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+  <button id="darkToggle" aria-label="تغییر تم">
+    <span class="sun">☀️</span>
+    <span class="moon">🌙</span>
+  </button>
+</div>
+<script>
+  const nav = document.getElementById("nav");
+  const navLinks = document.getElementById("navLinks");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const links = document.querySelectorAll(".nav-links a");
+  const sections = document.querySelectorAll("section");
+  const topBtn = document.getElementById("topBtn");
+  const darkToggle = document.getElementById("darkToggle");
+  const contactForm = document.getElementById('contactForm');
+  const formMessage = document.getElementById('formMessage');
+  window.addEventListener("scroll", () => {
+    const isScrolled = scrollY > 80;
+    nav.classList.toggle("scrolled", isScrolled);
+    document.body.classList.toggle("nav-scrolled", isScrolled);
+    let current = "";
+    sections.forEach(sec => {
+      if (scrollY >= sec.offsetTop - 250) current = sec.id;
+    });
+    links.forEach(a => {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+    });
+    sections.forEach(sec => {
+      if (scrollY + innerHeight - 150 > sec.offsetTop) sec.classList.add("show");
+    });
+    const showButtons = scrollY > 600;
+    topBtn.classList.toggle("visible", showButtons);
+    darkToggle.classList.toggle("visible", showButtons);
+  });
+  menuToggle.onclick = () => navLinks.classList.toggle("active");
+  document.addEventListener("click", (e) => {
+    if (!nav.contains(e.target)) navLinks.classList.remove("active");
+  });
+  topBtn.onclick = () => scrollTo({top: 0, behavior: "smooth"});
+  darkToggle.onclick = () => document.body.classList.toggle("dark");
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    formMessage.textContent = 'پیام شما با موفقیت ارسال شد! به زودی پاسخ می‌دم 😊';
+    formMessage.className = 'form-message success';
+    formMessage.style.display = 'block';
+    setTimeout(() => {
+      contactForm.reset();
+      formMessage.style.display = 'none';
+    }, 4000);
+  });
+</script>
+</body>
+</html>
